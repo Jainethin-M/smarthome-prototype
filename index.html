@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home IoT Prototype</title>
+  </head>
+  <body>
+    <div id="app">
+      <aside class="panel">
+        <div class="panel__header">
+          <h1>Home Devices</h1>
+          <p class="muted">UI + API toggles stay in sync (SSE).</p>
+        </div>
+
+        <div class="panel__meta">
+          <div>
+            <div class="label">API base</div>
+            <div class="mono" id="apiBase"></div>
+          </div>
+          <div>
+            <div class="label">Connection</div>
+            <div class="mono" id="connState">—</div>
+          </div>
+        </div>
+
+        <div id="deviceList" class="deviceList"></div>
+
+        <div class="panel__footer">
+          <div class="muted">
+            Examples:
+            <div class="mono">GET /bulb/1?status=false</div>
+            <div class="mono">GET /fan/2?status=true</div>
+            <div class="mono">GET /api/devices</div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="stage">
+        <div class="stage__header">
+          <h2>3D Prototype Home</h2>
+          <p class="muted">Click an item in the 3D scene to toggle it.</p>
+        </div>
+        <div class="canvasWrap">
+          <canvas id="homeCanvas"></canvas>
+          <div class="legend">
+            <span class="dot dot--on"></span> On
+            <span class="dot dot--off"></span> Off
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
